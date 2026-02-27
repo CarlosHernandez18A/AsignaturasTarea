@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="Asignaturas.Controls.CardControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:viewmodel="clr-namespace:Asignaturas.ViewModel" d:DataContext="{d:DesignInstance Type=viewmodel:CardViewModel}"
+             mc:Ignorable="d"
+             Height="200" Width="350">
+
+    <Border Background="White"
+            CornerRadius="10"
+            Padding="15"
+            Margin="10"
+            BorderBrush="#DDD"
+            BorderThickness="1">
+
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="10"
+                              ShadowDepth="3"
+                              Opacity="0.3"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            
+            <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                <TextBlock Text="Asignatura:"
+                           FontWeight="Bold"
+                           FontSize="14"/>
+                <TextBlock Text="{Binding NombreAsignatura}"
+                           FontSize="13"
+                           Foreground="DarkSlateGray"/>
+            </StackPanel>
+
+           
+            <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                <TextBlock Text="Descripción:"
+                           FontWeight="Bold"
+                           FontSize="14"/>
+                <TextBlock Text="{Binding Descripcion}"
+                           TextWrapping="Wrap"
+                           FontSize="13"
+                           Foreground="DarkSlateGray"/>
+            </StackPanel>
+
+           
+            <StackPanel Grid.Row="2">
+                <TextBlock Text="Carrera:"
+                           FontWeight="Bold"
+                           FontSize="14"/>
+                <TextBlock Text="{Binding NombreCarrera}"
+                           FontSize="13"
+                           Foreground="#FF234A4A"/>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+</UserControl>
